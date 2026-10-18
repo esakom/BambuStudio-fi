@@ -1,0 +1,91 @@
+name: Finnish localization review build
+run-name: Finnish Windows and Linux test (${{ github.sha }})
+
+on:
+  push:
+    branches: [ci/finnish-localization-review]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+    inputs:
+      build-linux:
+        description: Repeat the Linux native build (already verified for this refresh)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: finnish-test-${{ github.ref }}
+  # Let the initial dependency build populate caches while translation proceeds.
+  cancel-in-progress: false
+
+jobs:
+  seed-dependencies:
+    uses: ./.github/workflows/finnish-review-dependencies.yml
+
+  validate:
+    # Review-only CI branch; exclude this workflow from the localization PR.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify application sources match public PR revision 3e269a42f
+        run: |
+          test "$(git rev-parse HEAD:src)" = "0843a9d603f2fbbf098112ae0250e532ba78c955"
+          test "$(git rev-parse HEAD:resources)" = "b06e93aa45b67f7d82c303477e6b7d9dcdaf08a1"
+          test "$(git rev-parse HEAD:bbl)" = "af5b9d2a420ae0658c4df710ac377f7befeaa858"
+          test "$(git rev-parse HEAD:deps)" = "8e648ef0f91f8d5ef2b0844e1e252be91ce81ac9"
+          echo 'Application sources and localization resources match public PR revision 3e269a42f.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.22.2'
+      - name: Install localization tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gettext
+          python -m pip install -r localization/fi/requirements.txt
+      - name: Validate Finnish catalog
+        run: |
+          python -m unittest discover -s localization/fi -p test_catalog.py
+          python localization/fi/catalog.py validate --complete
+          git diff --exit-code -- resources/i18n/fi/BambuStudio.mo
+      - name: Compile web UI on Linux
+        working-directory: src/slic3r/GUI/DeviceWeb/device_page
+        run: |
+          # Match current upstream DeviceWeb/CMakeLists.txt. Its pnpm lock is
+          # current; the legacy npm lock omits eslint-plugin-compat.
+          npm install --global pnpm@10.12.1
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm run build
+      - name: Check Finnish web language and plurals
+        run: node localization/fi/test_web.mjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Finnish-localization-review
+          path: localization/fi/reports/
+
+  windows:
+    needs: [validate, seed-dependencies]
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      build-deps-only: false
+
+  linux:
+    needs: [validate, seed-dependencies]
+    if: github.event_name != 'workflow_dispatch' || inputs.build-linux
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      build-deps-only: false
+
+  vm-package:
+    needs: windows
+    uses: ./.github/workflows/finnish-review-vm-package.yml
+    with:
+      source-run-id: ${{ github.run_id }}

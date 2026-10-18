@@ -1,0 +1,648 @@
+{
+  "7e0768a2728043fd": {
+    "translation_sha256": "c0ca7004124e9abb78fde77abe96078ba9dbb2b0dbd4f6ce44c52c47a26769d8",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "d0c1962d1c56af1a": {
+    "translation_sha256": "77871a4aaf9616b918f2c78cd88ab9ece86ee5072f4c0ecd9785d14f25ab9f81",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "bb2fdc5c480e0034": {
+    "translation_sha256": "83dff43fa7da3f6ee288fe88e87e843805934c5696e449dae7ff22e3e71fe0f3",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "8a70275e675573c4": {
+    "translation_sha256": "31634cafbad6ff63473e755dcee50746608b122575810642428a4eb32e655d05",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "f432b871b2e86729": {
+    "translation_sha256": "f26e3f2ef1355c3a777101f880c234aba0225bb77ba5e71ca80467c07079672d",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "587a4a8eeeab2d41": {
+    "translation_sha256": "063db0ac56dade6ff898bc4c6c98313571fef34b96b26f10fbc028319797bc47",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "9aff6bbfe6ef831e": {
+    "translation_sha256": "bc8134b6063a1bceb5972676e054052dcf7e4ba99da6cc0e740081c86414b8ab",
+    "accepted_reasons": [
+      "semantic-direction/action: left",
+      "semantic-direction/action: right"
+    ],
+    "rationale": "Finnish sivusuunnassa expresses the horizontal left/right axis without repeating both directional words; alignment/distribution meaning retained."
+  },
+  "b9c45fff4150c7dc": {
+    "translation_sha256": "9cd737a26ec9bf8ba31db30b4cdf37858fa3f3e038e9b9498a12e7fc26b8b6fa",
+    "accepted_reasons": [
+      "semantic-direction/action: left",
+      "semantic-direction/action: right"
+    ],
+    "rationale": "Finnish sivusuunnassa expresses the horizontal left/right axis without repeating both directional words; alignment/distribution meaning retained."
+  },
+  "fea7354d0e789b1e": {
+    "translation_sha256": "d9c19ad5600f65822f2cf0cd7108a31a3254ede15eed40647de351eaf37032ed",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "eaa2b1aa80886e21": {
+    "translation_sha256": "6cf66ee63e3dccb34ad23958337dfb5722afde8c980e418a67e96ea97fd50343",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "0966bdb9e26efc72": {
+    "translation_sha256": "3c3a97f72ef6943d0a8aed521398b3c09508d2ea3d9b3c9a6118d59e1bb67328",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "f5a1aab67183b6d7": {
+    "translation_sha256": "56a6ba7453342e8ae99c23ce9421671a6b12a81fdd5c8f741ca94af59ed5c310",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "4a8ea5890c456684": {
+    "translation_sha256": "edf34da1229f99fdc2c2e76f548a71ff9037c2376fa4360207b5ef25045ad7c0",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "f988ab51063699e9": {
+    "translation_sha256": "7b00d71a7ba42b92c20adce7981d8915dc728c780393b33847c8466b099220d1",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "825eab95952097fd": {
+    "translation_sha256": "69158ea45f50e04696db7fccef9161752f0072a51252f54d0db1b24d6e4912ab",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "4c716cc7830b6d30": {
+    "translation_sha256": "8a0584ecc4feb379ccc4cf16123f09ad23dfa07272ff4f0ad18cd15bf2daf44a",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "eeb1d50f44d42340": {
+    "translation_sha256": "02b0b25ef6afd2f6e9b2f0fcf022724c02d084ee3c2391347069c69288c63476",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "39f0d8edc3b0cb39": {
+    "translation_sha256": "f1087c3cf7f4b0f6c8d33b99d62e0e0dab79fee80ed0d032d26d4406bd7d3a91",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "88889f805b899e44": {
+    "translation_sha256": "ae42a3adacc3958fc46375eefd92ccdf7fefa6cee16aa51204c9bde16229c004",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "cb60b5ceb3dfbbbb": {
+    "translation_sha256": "885476a9314084c01f5b7bfc352fff539819963d2fe02fae9ec625d5c87428ed",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "58575a9edc5b5ae6": {
+    "translation_sha256": "3f28199aedda5d5f22c3ac148b18cdbb09a97e13812652a3b0bbdad9ba0b9268",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "391265e570de2bcf": {
+    "translation_sha256": "20f3ea3216a540ebffa84c8d97e8073e48983132a8ad51cb2f0d3901b02226c0",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "3fc9f3416b1846e5": {
+    "translation_sha256": "813ac681bc213f293bea261fae65374d199be042805bb30a5103e43c77082058",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "8eeddba0954cba9e": {
+    "translation_sha256": "70902845bd8e17748f7d4a35e6971b8c751ca4c940d79dd5d64f6000af3b2558",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "53bdfe15790db7e5": {
+    "translation_sha256": "1a4835242407c8a0e155b30c225905375a0b2ae6dc984024aba6d60b59001bb6",
+    "accepted_reasons": [
+      "possible-English-remnant"
+    ],
+    "rationale": "This is a path on the printer firmware screen, not the Studio UI. Keep actual English firmware menu labels so the user can find the access code."
+  },
+  "3dce78c5b761b907": {
+    "translation_sha256": "436c95d91aacb6871bd97c299bfd32a600aefe3479097e6cd108306668195913",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "d1f61620e3f7ca56": {
+    "translation_sha256": "09a3373ef14e87978e76210c1aca50b986679bc72c574c86757002e8978c74cf",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "1f0f27f8bf429d82": {
+    "translation_sha256": "2dca266aea256a8aa62819954497f3e37489d825ee26e88aaaa88cbcb23b5e97",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "025ac0d4a31e6e16": {
+    "translation_sha256": "daafbd1e78d68becd87877a6d0b90c453c5f7b453bcc3b12e4f2c0c58d25a22a",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "278347cd80333f6d": {
+    "translation_sha256": "6601be82e527b13bcb70a77f0aa12e8803d3870e79245314f12541ef399e6a0c",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "199b60472045f4b6": {
+    "translation_sha256": "05f6deb3e738c00d427c34338f5ae4fe24bff2005abbcb3be59059ee7f7e235d",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "5c12cb37ff184484": {
+    "translation_sha256": "4bc716f8852f699b1db989372bd3d1828a16b8e9b2a7db3715b55cd32bf35621",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "83416823b61693cb": {
+    "translation_sha256": "001093c974f50d498520f9d512508d25d98fb8c1da53c68d867b57a1bf57a9be",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "368845406942442b": {
+    "translation_sha256": "ad199eeb65d91a88ff7dee1c7e8f2565c0c27c737ace3b3189cdb0fb17b399ef",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "6b5364df5e8889b0": {
+    "translation_sha256": "028b26362512f76d67733286b38b69ea27876d2814a09dbf01f2afd8d80410a1",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  },
+  "a2006618bf4c3ead": {
+    "translation_sha256": "a5dc03a47bb25999adf4b50354eb9f9775e278029c60f28414690366504d3db9",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "95b14027b6297ff7": {
+    "translation_sha256": "4a56d13a51e8bab580b909f5f113df9b3ed4458153e3d18801c9d4acbe79f1d0",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "70da27311af7dbb2": {
+    "translation_sha256": "ee45aa07f38958261730ad77fd912c0aa42caac40c44f3974fb654926d0edf58",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "d1dc2d8efd7a565f": {
+    "translation_sha256": "297dcba7e684252487542f569cde0cce0c243cf47266b8bfed23bd105e1e8f42",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "bb4108d7b072f118": {
+    "translation_sha256": "7acaf270d760d586806ed4328e86f1970f2da223a166342206aaa10ead50e255",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "cc641acf0c41e70d": {
+    "translation_sha256": "a261eaec8c6308b24f879bc953afd3ba2565bbfda4441fd77e34ae3201e221b0",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "c9d139bae8fff43d": {
+    "translation_sha256": "293f7d40dc59f9c1a553a71005fc0595a159be107cd8738f100ace5bfd2aaaf0",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "55fafa11eed5c188": {
+    "translation_sha256": "10977394771dd6cbccc316d453332ec9a8ead1bcec963743f7b97db44ef3d4de",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "874c7ee5d17c89e1": {
+    "translation_sha256": "abe151ebd7d58e4b1b3dc434aaec5d6d3425332415a531d3b9c2a9bb95887575",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "ccbef5b40430cd3b": {
+    "translation_sha256": "298944b255073eafe658f690c51a74ad1ec97be2d5ac33b2f2488af0c04cb67a",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "5dc518d93eeb006b": {
+    "translation_sha256": "3fc2ffcfeba609f9c47c8882624d3c44dedb79e7c4f570e8d8f1546d30b67f32",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "fd05eb4a55d5dd5d": {
+    "translation_sha256": "86e01be081fa82356cbdfaa44877e9d6049d72ef63e88ba091ed23c01237bc5e",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "f5481c59aa8ef54e": {
+    "translation_sha256": "e3058fa0e359b9f96d17c32e1f3b7c4b12d3f425b9a955399dc96494230f7ea5",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "bc71721176d5f090": {
+    "translation_sha256": "5c4ae7f2efb57fefadb4455b046358d0235eded47e8ba16d540598c56e3a0a2e",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "6213427e052d800e": {
+    "translation_sha256": "b5073d892c2615d5c7b3b800889fd79605a556ad50dce7da1322506f67170697",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "103f3880d21585a0": {
+    "translation_sha256": "d33acef97cc6a5d4f3484dfb7f843376655cb987a5fec4aa03ff47b0a18312f2",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "fe08d62851bb2a21": {
+    "translation_sha256": "68413c8621c27684c4ef19f0b7d06d84d50b2aec493a00c3b32521ae38a3424e",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "b642c33aeef87cfc": {
+    "translation_sha256": "8cfbb8e74cec0b1ee60f79be3efdc0c2fc2c4f63d74eafe78fe713d17d71e711",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  },
+  "8e2cc0fb39eebe16": {
+    "translation_sha256": "44b36341e7b39c56ed20c1a443999b339ef953bed73951b5ee1f8977ed24d921",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "7c4c75b20f7a66dd": {
+    "translation_sha256": "5c6ce9c0a5bf0e033513ce3ad032692c4bdbe4f903e44d81bdf9c9779f612553",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "44134e0648d2a633": {
+    "translation_sha256": "529cbb7d237829cb4ac3dfb937b0b32e884dfa34919a503253a10e7085ebbcba",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "ad04e4704273afb5": {
+    "translation_sha256": "25faf07327828a9c7213ea2195b30475021c350696c3113af8f702e810aecc27",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "1b410a9b49c2421d": {
+    "translation_sha256": "c6683e632c6aa5132362a22390ca99a10592b78645817ed32f7d00aacdf987c5",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "8e9051b9372aaf23": {
+    "translation_sha256": "e88b99ea3a493bed96e0660ccfb5e7fef86da7d8a60aa74b6345860aea836dd3",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "57f9068d285bf19d": {
+    "translation_sha256": "bfbc4c988c7de1e4fac3aa67cc661898e70e6823a2aa25d9ee48d6dd7493c963",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "1accd2843a8ecc9e": {
+    "translation_sha256": "de98a1ce331b0409d147cbd52a8c75e28d966a24ddd480f3ba74ac6d8fd92686",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "4665f648e60e7819": {
+    "translation_sha256": "ec0b8f256e010f0d8ebe4954909eb820cdbabb1f2d443261101ef1534e1ead2f",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "8c3793f9d6ad75d2": {
+    "translation_sha256": "8e797b26516a825af62ebc2ef6f33520a0c6b41f315d13dc83216f3658cbb3ca",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "0d2f3f5c75c3e9fa": {
+    "translation_sha256": "1b1dae70053f707f8be1fe1a204d917043ac5e60806eed5ee355fc0972feb768",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "e475d82a394d22cb": {
+    "translation_sha256": "8efd9d3f03012aec108f8c0bdeaf914e3488014ff15ac2e1276631f68a1aa36b",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "c6464c2064cd636e": {
+    "translation_sha256": "2f479d6bcf5a7284e0c1f7f0764ace990c4429e33e8480d24c34951eba7dfd47",
+    "accepted_reasons": [
+      "unusual-English/Finnish-length"
+    ],
+    "rationale": "English repeats the same threshold rule twice. Concise Finnish states it once without loss of meaning."
+  },
+  "2678b48dd17adf45": {
+    "translation_sha256": "f6f99a0cf18ffd4b2db6785d727b53539ae095c8ab4ca29f3371870938b990df",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "6573ee8d6c8a0ddb": {
+    "translation_sha256": "40d9df62580bba6d3fb764f8563e7cbff59b7b29fd0baade8ae1555669d6ceca",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "1d8d938672d15ebd": {
+    "translation_sha256": "973aa702bd217229d06811585660dc1d0588c07b085031d1df8b4618d7bb5e38",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "879914df0a389715": {
+    "translation_sha256": "75ea21c92df938af5f996019c0a0719fed4d1c314b3cca868160cf73c2b300e3",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "ce957a9645c15196": {
+    "translation_sha256": "a3a4d5ff481d084658d4f829760b2ae0b48c1667bf53c892b93148fdbf5fd4e4",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "46bf068835edc1e7": {
+    "translation_sha256": "a5e532288f7e1836bc09d4af5c1bcfd12be4b40053805d76a326f5465c8309fb",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "b6399383641c99b9": {
+    "translation_sha256": "3dce1888a14a0acba2c51db4f1da924f6760a32361d2681c7fdd83cb4e8c3a8d",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "Reviewed full tooltip against English and Swedish. Finnish describes the enabled effect directly or uses an inflected enabling verb; the heuristic does not recognize this construction. Conditions and technical behavior remain intact."
+  },
+  "8d181b15e61e321c": {
+    "translation_sha256": "5aeee0de6988f672b8bf64ab576c9ad37cabd99d43e4c7d77fcb34d94888b65d",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "400b66debc34432d": {
+    "translation_sha256": "33c7ff5e920e39570cab9d723951a3539ec8a9eb08676e913037c9feb8c51079",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "8a0be50f697b1503": {
+    "translation_sha256": "e4157bbd2f93101043dc1f95b460de0b99718397e8b2710fc9232c0e7220b5e1",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "d7c94d0f453115bf": {
+    "translation_sha256": "7080ee1492b58401c0a6f4217f7748d09821ef91a8042190a9982b30159fb683",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "bf786b92fea6e65d": {
+    "translation_sha256": "9b7d7b4e66a2ce0ad38ebd71d68891c89f6894580f35d0b153370ae13af4ba6d",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "4b463f938539c807": {
+    "translation_sha256": "fde48cbea986ed60712b50e89850198ee6bc971bcaac7be20a2dc8d7faf9c027",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "39442663ea64345b": {
+    "translation_sha256": "bcd8dcc7b461e2d7da8210c9d7b3eab8e7efbc6f2b7b6892baf230591664ef0b",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "a6bbb02a6be1f26b": {
+    "translation_sha256": "384aa33d5ea3ee62e5c41ffa4e0eec9e9934ed442d6855604e8915fa40e075a6",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "1db854e4d2fb980b": {
+    "translation_sha256": "cc19535565cafb1aeaadf6c9eae4fb31ef6cf65bf8e64951dd05d22b29d5de6c",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "ec5a226c852887ec": {
+    "translation_sha256": "d9fcde1b5d32dc5f5e6a311d597c8e37b9a6f38608f0df59bff20e20a3d187ab",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "9a56b6e76ed8bde9": {
+    "translation_sha256": "9252d6b30ee784917b6b143d15fbace44a344c63e2f9a90d14b92495d038ae79",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "2b5b03c3ab682042": {
+    "translation_sha256": "63369ebe74a876e569ef4e1de0c2722854e684b3efbdee0a3140f42b52cd27b8",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "5de0fe270d512e0b": {
+    "translation_sha256": "f1df08434296da8ef12b0851f1895e1bb6f26f5842c149471bac7d49453aca64",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "fea023590ba114a2": {
+    "translation_sha256": "d9af28241fd8ec88a09add476fede956f2f06cfa74c8c430663c5b22f8d30a3b",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  },
+  "dc1471ddb5d5bfcd": {
+    "translation_sha256": "310331543f008c2ff58c03532cde41ccd3591c199b7512339ba9b509d875650c",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "be4a8706bb84e785": {
+    "translation_sha256": "ca48dae4fbe863462fe749d39e7d4591432b4e072905c751aa90416affb50c57",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "d5fff19b9f0339b9": {
+    "translation_sha256": "51dd7dc84e57fb33d5ddebff813fa5c928ea831b2f7a5a97fab703c6bcdeb71e",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Reviewed against English/context: intentional product/model name, technical identifier, standard abbreviation, unit, keyboard key or established Finnish loanword; not a missing translation."
+  },
+  "065e24f440decd63": {
+    "translation_sha256": "9c74fe6aa36be011985c4c0cc518dc8415bb7337e337c0215d4b5695895d0640",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  },
+  "ab7b58885d15c778": {
+    "translation_sha256": "0197b473efdfb2f9e1995d471413ab9f32bd1caf42238563c7562b05c4792a80",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  }
+}

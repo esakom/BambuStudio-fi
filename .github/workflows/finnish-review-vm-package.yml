@@ -1,0 +1,155 @@
+name: Finnish review Windows VM package
+
+on:
+  workflow_dispatch:
+    inputs:
+      source-run-id:
+        description: Successful Finnish test build run for this exact branch revision
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      source-run-id:
+        description: Finnish test build run containing the completed Windows artifact
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    # Review-only CI branch; exclude this workflow from the localization PR.
+    runs-on: windows-latest
+    steps:
+      - name: Checkout the tested Finnish revision
+        uses: actions/checkout@v6
+
+      - name: Verify build provenance and read package version
+        id: source
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FI_SOURCE_RUN_ID: ${{ inputs.source-run-id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:FI_SOURCE_RUN_ID -notmatch '^\d+$') { throw 'Invalid source run ID' }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $run = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/runs/$env:FI_SOURCE_RUN_ID"
+          $revision = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne $revision) {
+              throw 'Application build must use this exact checked-out revision'
+          }
+          if ($run.path -ne '.github/workflows/finnish-review-build.yml') {
+              throw 'Source run is not the Finnish application build workflow'
+          }
+          # A reusable call packages its own run after needs: windows succeeds.
+          # A standalone dispatch must reference a fully successful earlier run.
+          if ($env:FI_SOURCE_RUN_ID -ne $env:GITHUB_RUN_ID -and $run.conclusion -ne 'success') {
+              throw 'Source application workflow did not complete successfully'
+          }
+          $versionContent = Get-Content version.inc -Raw
+          if ($versionContent -notmatch 'set\(SLIC3R_VERSION "([0-9.]+)"\)') {
+              throw 'Cannot determine application version'
+          }
+          $package = "BambuStudio_Windows_V$($matches[1])_portable"
+          "package=$package" >> $env:GITHUB_OUTPUT
+          "revision=$revision" >> $env:GITHUB_OUTPUT
+
+      - name: Download verified Finnish application build
+        uses: actions/download-artifact@v7
+        with:
+          name: ${{ steps.source.outputs.package }}
+          path: ${{ runner.temp }}/finnish-build
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source-run-id }}
+          github-token: ${{ github.token }}
+
+      - name: Download checksum-pinned upstream Mesa renderer
+        shell: pwsh
+        env:
+          MESA_ZIP_SHA256: 5aaf22e42f95accecfa122d23a835911f289ecc2ff606db3e83d637ddcc0a209
+          MESA_ZIP_URL: https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.6/PrusaSlicer-2.9.6.zip
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The upstream launcher supports mesa/opengl32.dll, omitted from its ZIP.
+          $mesaZip = Join-Path $env:RUNNER_TEMP 'PrusaSlicer-2.9.6.zip'
+          Invoke-WebRequest -Uri $env:MESA_ZIP_URL -OutFile $mesaZip
+          if ((Get-FileHash -LiteralPath $mesaZip -Algorithm SHA256).Hash -ne $env:MESA_ZIP_SHA256) {
+              throw 'Official PrusaSlicer Mesa archive checksum mismatch'
+          }
+
+      - name: Verify Finnish resources and add Mesa renderer
+        shell: pwsh
+        env:
+          FI_PACKAGE: ${{ steps.source.outputs.package }}
+          FI_BUILD_REVISION: ${{ steps.source.outputs.revision }}
+          FI_SOURCE_RUN_ID: ${{ inputs.source-run-id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $finnishZip = Join-Path $env:RUNNER_TEMP "finnish-build/$env:FI_PACKAGE.zip"
+          $mesaZip = Join-Path $env:RUNNER_TEMP 'PrusaSlicer-2.9.6.zip'
+          $payload = Join-Path $env:RUNNER_TEMP 'finnish-vm-payload'
+          $upstream = Join-Path $env:RUNNER_TEMP 'prusa-package'
+          Expand-Archive -LiteralPath $finnishZip -DestinationPath $payload
+          Expand-Archive -LiteralPath $mesaZip -DestinationPath $upstream
+          if (!(Test-Path (Join-Path $payload 'install-dir/bambu-studio.exe'))) {
+              throw 'Application executable missing from source package'
+          }
+          $relativeMo = 'resources/i18n/fi/BambuStudio.mo'
+          $sourceMo = (Get-FileHash -LiteralPath $relativeMo -Algorithm SHA256).Hash
+          $packedMo = (Get-FileHash -LiteralPath (Join-Path $payload "install-dir/$relativeMo") -Algorithm SHA256).Hash
+          if ($sourceMo -ne $packedMo) { throw 'Packaged Finnish MO differs from source revision' }
+          $textPath = 'resources/web/data/text.js'
+          $sourceText = (Get-Content -LiteralPath $textPath -Raw).Replace("`r`n", "`n")
+          $packedText = (Get-Content -LiteralPath (Join-Path $payload "install-dir/$textPath") -Raw).Replace("`r`n", "`n")
+          if ($sourceText -cne $packedText) { throw 'Packaged legacy web catalog differs from source' }
+          # Device Web JSON is compiled into JS; check current Finnish labels.
+          $webRoot = Join-Path $payload 'install-dir/resources/web/device_page'
+          $bundles = @(Get-ChildItem -LiteralPath $webRoot -Recurse -File -Filter '*.js')
+          $bundleText = ($bundles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+          if (!$bundleText.Contains('fi_FI') -or !$bundleText.Contains('Automaattinen täydennys')) {
+              throw 'Finnish Device Web translations missing from application bundle'
+          }
+          $mesaDlls = @(Get-ChildItem -LiteralPath $upstream -Recurse -File -Filter opengl32.dll |
+              Where-Object { $_.Directory.Name -eq 'mesa' })
+          if ($mesaDlls.Count -ne 1) { throw "Expected one Mesa renderer, found $($mesaDlls.Count)" }
+          $destination = Join-Path $payload 'install-dir/mesa'
+          if (Test-Path $destination) { throw 'Source package already has Mesa; inspect before replacing' }
+          Copy-Item -LiteralPath $mesaDlls[0].Directory.FullName -Destination $destination -Recurse
+          if (!(Test-Path (Join-Path $destination 'opengl32.dll'))) { throw 'Mesa renderer missing' }
+
+          Copy-Item -LiteralPath 'localization/fi/REVIEW_BRIEF.md' -Destination (Join-Path $payload 'FINNISH_REVIEW.md')
+          $provenance = @(
+              "Application source revision: $env:FI_BUILD_REVISION",
+              "Build run: https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:FI_SOURCE_RUN_ID",
+              "Original application ZIP SHA-256: $((Get-FileHash -LiteralPath $finnishZip -Algorithm SHA256).Hash.ToLowerInvariant())",
+              "Finnish MO SHA-256: $($sourceMo.ToLowerInvariant())",
+              'Only the checksum-pinned PrusaSlicer Mesa directory was added to install-dir.',
+              'Extract the entire package. For QXL run install-dir/bambu-studio.exe --sw-renderer.',
+              'Windows visual acceptance of the refreshed strings is still required.'
+          )
+          $provenance | Set-Content -LiteralPath (Join-Path $payload 'BUILD_PROVENANCE.txt') -Encoding utf8
+          $output = Join-Path $env:GITHUB_WORKSPACE "$env:FI_PACKAGE-vm-opengl.zip"
+          Push-Location $payload
+          try {
+              & 'C:/Program Files/7-Zip/7z.exe' a -tzip $output 'install-dir' 'FINNISH_REVIEW.md' 'BUILD_PROVENANCE.txt'
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to create VM test package' }
+          } finally { Pop-Location }
+          & 'C:/Program Files/7-Zip/7z.exe' t $output
+          if ($LASTEXITCODE -ne 0) { throw 'VM test package integrity check failed' }
+          $digest = (Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $env:FI_PACKAGE-vm-opengl.zip" | Set-Content -LiteralPath "$output.sha256" -Encoding ascii
+          "VM package SHA-256: ``$digest``" >> $env:GITHUB_STEP_SUMMARY
+          "Source revision: ``$env:FI_BUILD_REVISION``" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload Windows VM test package
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.source.outputs.package }}-vm-opengl
+          path: |
+            ${{ steps.source.outputs.package }}-vm-opengl.zip
+            ${{ steps.source.outputs.package }}-vm-opengl.zip.sha256
+          compression-level: 0
+          retention-days: 90

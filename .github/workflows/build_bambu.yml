@@ -124,6 +124,35 @@ jobs:
           choco install nsis
           choco install pkgconfiglite
 
+      - name: Prepare the pinned Device Web toolchain
+        if: inputs.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Match DeviceWeb/CMakeLists.txt and seed its cache before configure.
+          $cache = Join-Path (Split-Path -Parent $env:GITHUB_WORKSPACE) 'node-cache'
+          New-Item -ItemType Directory -Path $cache -Force | Out-Null
+          $nodeArchive = Join-Path $env:RUNNER_TEMP 'node-v22.22.2-win-x64.zip'
+          curl.exe --fail --location --retry 3 --output $nodeArchive 'https://nodejs.org/dist/v22.22.2/node-v22.22.2-win-x64.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $nodeArchive -Algorithm SHA256).Hash -ne '7c93e9d92bf68c07182b471aa187e35ee6cd08ef0f24ab060dfff605fcc1c57c') {
+              throw 'Pinned Node.js download failed verification'
+          }
+          Push-Location $cache
+          try {
+              cmake -E tar xf $nodeArchive
+              if ($LASTEXITCODE -ne 0) { throw 'Node.js extraction failed' }
+          } finally { Pop-Location }
+          $nodeDirectory = Join-Path $cache 'node-v22.22.2-win-x64'
+          $node = Join-Path $nodeDirectory 'node.exe'
+          if (!(Test-Path -LiteralPath $node) -or (& $node --version) -ne 'v22.22.2') {
+              throw 'Pinned Node.js executable is missing or unusable'
+          }
+          $pnpm = Join-Path $nodeDirectory 'pnpm.exe'
+          curl.exe --fail --location --retry 3 --output $pnpm 'https://github.com/pnpm/pnpm/releases/download/v10.12.1/pnpm-win-x64.exe'
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $pnpm -Algorithm SHA256).Hash -ne '9b802759436b3bccfe0a78cb0b86e937ac44902ec16597260f59d5394602f092') {
+              throw 'Pinned pnpm download failed verification'
+          }
+
       - name: Build slicer Win
         if: inputs.os == 'windows-latest'
         working-directory: ${{ github.workspace }}
@@ -131,6 +160,7 @@ jobs:
           mkdir build
           cd build
           cmake .. -G "Visual Studio 18 2026" -A X64 -DBBL_RELEASE_TO_PUBLIC=1 -DBBL_INTERNAL_TESTING=0 -DCMAKE_PREFIX_PATH="${{ github.workspace }}\deps\build\BambuStudio_dep\usr\local" -DCMAKE_INSTALL_PREFIX="../install-dir" -DCMAKE_BUILD_TYPE=Release -DWIN10SDK_PATH="C:/Program Files (x86)/Windows Kits/10/Include/10.0.22000.0"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build . --target install --config Release -- -m
 
       # Windows on ARM64/ARM64EC: VS 2022 generator (the arm runner has no VS

@@ -3,6 +3,10 @@
 Tavoitteena on saada suomi viralliseen Bambu Studioon:
 https://github.com/bambulab/BambuStudio/pull/12256
 
+Tarkista 2.9.2-koontiversiossa erityisesti eri suutinkokojen asetukset,
+tulostusjono, kuumapääteline, AMS:n automaattinen täydennys ja tukirengas.
+Jos sopivaa tulostinta ei ole käytettävissä, kirjaa, mitkä näkymät jäivät tarkistamatta.
+
 Kaikki tarkistetun version 6 097 aktiivista gettext-tekstiä on käännetty.
 Myös paikallisten verkkonäkymien englanninkielisiä avaimia vastaavat käännökset
 ovat mukana. Automaattiset tarkistukset sekä Windows- ja Linux-käännökset

@@ -221,6 +221,9 @@ def validate(args):
             if k in absent:
                 errors.append({'system': system, 'key': k, 'reason': 'missing-web-translation'})
                 continue
+            if system == 'device' and not source:
+                base = re.sub(r'_(one|other)$', '', k)
+                source = english.get(base, source)
             for problem in structural(source, finnish[k]):
                 errors.append({'system': system, 'key': k, 'english': source,
                                'finnish': finnish[k], 'reason': problem})

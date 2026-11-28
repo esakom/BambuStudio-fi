@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       build-linux:
-        description: Repeat the Linux native build (already verified for this refresh)
+        description: Build the Linux AppImage
         type: boolean
         default: true
 
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   seed-dependencies:
+    if: github.event_name != 'workflow_dispatch' || inputs.build-linux
     uses: ./.github/workflows/finnish-review-dependencies.yml
 
   validate:
@@ -31,13 +32,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - name: Verify application sources match public PR revision 3e269a42f
+      - name: Verify application sources match public PR revision 50489ebd3
         run: |
-          test "$(git rev-parse HEAD:src)" = "0843a9d603f2fbbf098112ae0250e532ba78c955"
-          test "$(git rev-parse HEAD:resources)" = "b06e93aa45b67f7d82c303477e6b7d9dcdaf08a1"
-          test "$(git rev-parse HEAD:bbl)" = "af5b9d2a420ae0658c4df710ac377f7befeaa858"
-          test "$(git rev-parse HEAD:deps)" = "8e648ef0f91f8d5ef2b0844e1e252be91ce81ac9"
-          echo 'Application sources and localization resources match public PR revision 3e269a42f.' >> "$GITHUB_STEP_SUMMARY"
+          test "$(git rev-parse HEAD:src)" = "54ae26939d6db2dd302ff45844d3751fb6e0a8e8"
+          test "$(git rev-parse HEAD:resources)" = "757639087766a1db8c22df28d9d44b783a0785e0"
+          test "$(git rev-parse HEAD:bbl)" = "9d621264699009124900fe255c651bf5318650ed"
+          test "$(git rev-parse HEAD:deps)" = "7eafa3c877636ba5f2ce2011b0b9ab5cac0de831"
+          echo 'Application sources and localization resources match public PR revision 50489ebd3.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -70,7 +71,7 @@ jobs:
           path: localization/fi/reports/
 
   windows:
-    needs: [validate, seed-dependencies]
+    needs: validate
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: windows-latest
@@ -78,7 +79,7 @@ jobs:
 
   linux:
     needs: [validate, seed-dependencies]
-    if: github.event_name != 'workflow_dispatch' || inputs.build-linux
+    if: ${{ !cancelled() && needs.validate.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.build-linux) }}
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: ubuntu-24.04

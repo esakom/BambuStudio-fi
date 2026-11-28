@@ -9,35 +9,23 @@ permissions:
 
 jobs:
   seed:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            artifact: '10691378224'
-            digest: 107affb7bae9b382a2ca28e0913b6747527081a729e6999741221e10e9b34418
-            cache-path: deps/build/BambuStudio_dep
-          - os: ubuntu-24.04
-            artifact: '10690706757'
-            digest: b3626d103395c5b6c78fb5a67f0b14005baebfa101b00872297cd4120f255a69
-            cache-path: deps/build/destdir
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - name: Verify compatible official dependency source
         id: source
         shell: bash
         run: |
-          # Official master run 35716060241, revision f977235e6d736c4c0b650520ac5a5b72cbfe9244.
+          # Official master run 45408967611, revision 23a33758933e712c6041e1f8f135f7d6b50004aa.
           # Its dependency tree and build recipes match the localization baseline.
-          test "$(git rev-parse HEAD:deps)" = "8e648ef0f91f8d5ef2b0844e1e252be91ce81ac9"
+          test "$(git rev-parse HEAD:deps)" = "7eafa3c877636ba5f2ce2011b0b9ab5cac0de831"
           test "$(git rev-parse HEAD:BuildLinux.sh)" = "2e60989a1b7abf09bd89bb07f94093b85cc19424"
-          test "$(git rev-parse HEAD:.github/workflows/build_deps.yml)" = "aec57f398a5a57646ebb3d7c999b44e99da12433"
-          echo "key=${{ matrix.os }}-cache-bambustudio_deps-build-${{ hashFiles('deps/**') }}" >> "$GITHUB_OUTPUT"
+          test "$(git rev-parse HEAD:.github/workflows/build_deps.yml)" = "b0f34107f202f6870e7dc9cb59ee4aed92b10e76"
+          echo "key=ubuntu-24.04-cache-bambustudio_deps-build-${{ hashFiles('deps/**') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@v5
         id: existing
         with:
-          path: ${{ github.workspace }}/${{ matrix.cache-path }}
+          path: ${{ github.workspace }}/deps/build/destdir
           key: ${{ steps.source.outputs.key }}
           lookup-only: true
       - name: Download and verify pinned official artifact
@@ -45,8 +33,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          FI_ARTIFACT_ID: ${{ matrix.artifact }}
-          FI_ARTIFACT_SHA256: ${{ matrix.digest }}
+          FI_ARTIFACT_ID: 14932151194
+          FI_ARTIFACT_SHA256: 4c38765115673570a4078dcd80180201aee22f49725e5462c6b37a517d6b0044
         run: |
           mkdir -p "$RUNNER_TEMP/fi-upstream-deps"
           curl --fail --location --retry 3 \
@@ -56,21 +44,15 @@ jobs:
             "https://api.github.com/repos/bambulab/BambuStudio/actions/artifacts/$FI_ARTIFACT_ID/zip"
           echo "$FI_ARTIFACT_SHA256  $RUNNER_TEMP/fi-upstream-deps.zip" | sha256sum --check
           python -m zipfile -e "$RUNNER_TEMP/fi-upstream-deps.zip" "$RUNNER_TEMP/fi-upstream-deps"
-      - name: Unpack Windows dependencies
-        if: steps.existing.outputs.cache-hit != 'true' && runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          Expand-Archive -LiteralPath "$env:RUNNER_TEMP/fi-upstream-deps/BambuStudio_dep_win64_20260922_vs2022.zip" -DestinationPath "deps/build/BambuStudio_dep"
-          if (!(Test-Path "deps/build/BambuStudio_dep/usr/local/include")) { throw "Unexpected dependency archive layout" }
       - name: Unpack Linux dependencies
-        if: steps.existing.outputs.cache-hit != 'true' && runner.os == 'Linux'
+        if: steps.existing.outputs.cache-hit != 'true'
         shell: bash
         run: |
           mkdir -p deps/build
-          tar -xzf "$RUNNER_TEMP/fi-upstream-deps/BambuStudio_dep_ubuntu-24.04_20260922.tar.gz" -C deps/build
+          tar -xzf "$RUNNER_TEMP/fi-upstream-deps/BambuStudio_dep_ubuntu-24.04_20261124.tar.gz" -C deps/build
           test -d deps/build/destdir/usr/local/include
       - uses: actions/cache/save@v5
         if: steps.existing.outputs.cache-hit != 'true'
         with:
-          path: ${{ github.workspace }}/${{ matrix.cache-path }}
+          path: ${{ github.workspace }}/deps/build/destdir
           key: ${{ steps.source.outputs.key }}

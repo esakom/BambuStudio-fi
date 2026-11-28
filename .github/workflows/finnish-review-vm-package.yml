@@ -112,6 +112,11 @@ jobs:
           if (!$bundleText.Contains('fi_FI') -or !$bundleText.Contains('Automaattinen täydennys')) {
               throw 'Finnish Device Web translations missing from application bundle'
           }
+          $staticLocale = 'src/slic3r/GUI/DeviceWeb/DeviceWebHtml/web/locales/fi_FI.js'
+          $packagedLocale = Join-Path $payload 'install-dir/resources/web/device_page_html/locales/fi_FI.js'
+          $staticSource = (Get-Content -LiteralPath $staticLocale -Raw).Replace("`r`n", "`n")
+          $staticPackaged = (Get-Content -LiteralPath $packagedLocale -Raw).Replace("`r`n", "`n")
+          if ($staticSource -cne $staticPackaged) { throw 'Packaged static Finnish Device Web catalog differs from source' }
           $mesaDlls = @(Get-ChildItem -LiteralPath $upstream -Recurse -File -Filter opengl32.dll |
               Where-Object { $_.Directory.Name -eq 'mesa' })
           if ($mesaDlls.Count -ne 1) { throw "Expected one Mesa renderer, found $($mesaDlls.Count)" }

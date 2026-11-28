@@ -1,7 +1,7 @@
 # Finnish localization review branch
 
 This branch adds build/review tooling to the exact public Finnish PR revision
-`50489ebd3`. It is separate from
+`7eb38d706`. It is separate from
 `feature/finnish-localization` and is not part of PR #12256.
 
 Application sources and all translation resources are unchanged. Windows and

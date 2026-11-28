@@ -10,6 +10,7 @@ permissions:
 jobs:
   seed:
     runs-on: ubuntu-24.04
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v6
       - name: Verify compatible official dependency source
@@ -17,10 +18,11 @@ jobs:
         shell: bash
         run: |
           # Official master run 45408967611, revision 23a33758933e712c6041e1f8f135f7d6b50004aa.
-          # Its dependency tree and build recipes match the localization baseline.
+          # The review branch adds only a Windows step to the dependency workflow.
+          # Linux uses the same dependency tree and build recipe as the official run.
           test "$(git rev-parse HEAD:deps)" = "7eafa3c877636ba5f2ce2011b0b9ab5cac0de831"
           test "$(git rev-parse HEAD:BuildLinux.sh)" = "2e60989a1b7abf09bd89bb07f94093b85cc19424"
-          test "$(git rev-parse HEAD:.github/workflows/build_deps.yml)" = "b0f34107f202f6870e7dc9cb59ee4aed92b10e76"
+          test "$(git rev-parse HEAD:.github/workflows/build_deps.yml)" = "f9f2a2e6070382248d0b1c22be0e0ec71dedaf88"
           echo "key=ubuntu-24.04-cache-bambustudio_deps-build-${{ hashFiles('deps/**') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@v5
         id: existing

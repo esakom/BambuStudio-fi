@@ -32,13 +32,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - name: Verify application sources match public PR revision 50489ebd3
+      - name: Verify application sources match public PR revision 7eb38d706
         run: |
-          test "$(git rev-parse HEAD:src)" = "54ae26939d6db2dd302ff45844d3751fb6e0a8e8"
+          test "$(git rev-parse HEAD:src)" = "39ecf7807a20ec75e2854e3ad2d04cc245b514dc"
           test "$(git rev-parse HEAD:resources)" = "757639087766a1db8c22df28d9d44b783a0785e0"
           test "$(git rev-parse HEAD:bbl)" = "9d621264699009124900fe255c651bf5318650ed"
           test "$(git rev-parse HEAD:deps)" = "7eafa3c877636ba5f2ce2011b0b9ab5cac0de831"
-          echo 'Application sources and localization resources match public PR revision 50489ebd3.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Application sources and localization resources match public PR revision 7eb38d706.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

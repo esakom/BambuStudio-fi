@@ -202,6 +202,19 @@ jobs:
         shell: bash
         run: sudo chown $USER -R ./
 
+      - name: Restore the official wxWidgets installation path
+        if: inputs.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          # wx-config in the official dependency archive embeds its build prefix.
+          official_root="$(dirname "$(dirname "$GITHUB_WORKSPACE")")/BambuStudio/BambuStudio/deps/build/destdir"
+          fork_root="$GITHUB_WORKSPACE/deps/build/destdir"
+          if [[ "$official_root" != "$fork_root" && ! -e "$official_root" ]]; then
+            mkdir -p "$(dirname "$official_root")"
+            ln -sT "$fork_root" "$official_root"
+          fi
+          "$fork_root/usr/local/bin/wx-config" --toolkit=gtk3 --static=yes --cxxflags
+
       - name: Build slicer
         if: inputs.os == 'ubuntu-22.04' || inputs.os == 'ubuntu-24.04' || inputs.os == 'ubuntu-26.04'
         shell: bash

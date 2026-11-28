@@ -1,5 +1,5 @@
 name: Finnish localization review build
-run-name: Finnish Windows and Linux test (${{ github.sha }})
+run-name: Finnish review build (${{ github.sha }})
 
 on:
   push:
@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: finnish-test-${{ github.ref }}
+  group: finnish-test-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[linux only]') && 'linux' || 'full' }}
   # Let the initial dependency build populate caches while translation proceeds.
   cancel-in-progress: false
 
@@ -72,6 +72,7 @@ jobs:
 
   windows:
     needs: validate
+    if: "!contains(github.event.head_commit.message, '[linux only]')"
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: windows-latest

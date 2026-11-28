@@ -7,12 +7,10 @@ Tarkista 2.9.2-koontiversiossa erityisesti eri suutinkokojen asetukset,
 tulostusjono, kuumapääteline, AMS:n automaattinen täydennys ja tukirengas.
 Jos sopivaa tulostinta ei ole käytettävissä, kirjaa, mitkä näkymät jäivät tarkistamatta.
 
-Kaikki tarkistetun version 6 097 aktiivista gettext-tekstiä on käännetty.
-Myös paikallisten verkkonäkymien englanninkielisiä avaimia vastaavat käännökset
-ovat mukana. Automaattiset tarkistukset sekä Windows- ja Linux-käännökset
-onnistuivat 5.10.2026. Tämä ei korvaa käyttöliittymän tarkistamista.
-Edellinen versio on hyväksytty Windows 11 -virtuaalikoneessa; lokakuun
-muutosten visuaalinen tarkistus ja riippumaton kieliarvio ovat vielä tekemättä.
+Version 2.9.2 kaikille 6 516 aktiiviselle gettext-tekstille on suomennos.
+Mukana ovat myös käyttöönoton ja laitteen paikallisten verkkonäkymien
+käännökset. Windows 11 -virtuaalikoneessa on tarkistettu aiempi versio.
+Tämän version käyttöliittymä ja uusi laitesanasto odottavat silmämääräistä tarkistusta.
 
 ## Käynnistys
 
@@ -34,9 +32,12 @@ Tulostusta, kalibrointia tai filamentin syöttöä ei tarvitse käynnistää.
 | Näkymä tai toiminto | Tarkistettava asia |
 |---|---|
 | Kielivalinta | Suomi näkyy valikossa, uudelleenkäynnistys ja vaihto englantiin toimivat, ä/ö näkyvät oikein. |
-| Tekstuurin tai värillisen mallin tuonti | Värien yksinkertaistaminen, filamenttien vastaavuushaku, edellinen vaihe, puuttuvat värivastaavuudet, CMYW-ohje ja filamenttirajan ylitys. |
+| Tekstuurin tai värillisen mallin tuonti | Värien yksinkertaistaminen, filamenttien vastaavuushaku, edellinen vaihe, puuttuvat värivastaavuudet, CMYKW-ohje ja filamenttirajan ylitys. |
 | Lujuusasetukset | Muotoa seuraava täyttö, kerrosten limitys, myötä-/vastakerrokset, säteittäinen keskipiste ja keskialueen säde; nimet ja työkaluvihjeet mahtuvat. |
 | Muokkausalueen Muut-asetukset | Kerroksittain toistuvan muokkausalueen käyttö-/ohitusjakso ja täytön ohittaminen ovat ymmärrettäviä. |
+| Valmistelu ja esikatselu | Verrataan eri suutinkokojen ja yhden suutinkoon tiloja, suuttimen valintaa, tukirenkaan asetuksia ja objektikohtaista väritystä. |
+| Tulostusjono | Tarkista jonoon lisääminen, tilasuodatin ja poistovahvistus. Pysähdy ennen työn lähettämistä. |
+| Kuumapääteline | Tarkista kuumapäiden tiedot, paikkojen nimet ja latausohjeet, jos tulostin tukee niitä. |
 | Laitteen AMS-näkymä | AMS-asetukset, automaattinen täydennys, kosteus sekä filamentin lataus-/poistotekstit. |
 | Käytössä olevan filamentin poistaminen | Mallin nimi ja korvaavaa filamenttia koskeva ohje näkyvät oikein. |
 | G-kooditiedoston lähettäminen | Filamentin riittävyys ja virheen lisätiedot; nimet, luvut ja paikkamerkit näkyvät oikein. |

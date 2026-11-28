@@ -127,3 +127,13 @@ candidate, never an automatic instruction to change meaning. In particular,
 do not copy Swedish `Reduktion` for retraction. Keep reviewed entries intact
 on regeneration. Structural and glossary checks cannot establish semantic
 equivalence; contextual review and Windows visual acceptance remain separate.
+
+## Bambu Studio 2.9.2
+
+| English | Finnish | Swedish | Notes |
+|---|---|---|---|
+| Support ring | tukirengas | stödring | Ring around the object that can support tree branches and carry filament-change wipes. |
+| Hotend rack | kuumapääteline | Context varies | Use PrintTool-teline where the source names the branded PrintTool rack. |
+| Single-/multi-diameter mode | yhden/usean suutinkoon tila | Context varies | Use suuttimen halkaisija when a field refers to the numerical diameter. |
+| Auto-refill group | automaattinen täydennysryhmä | Context varies | An ordered group of spools used to continue a print after a spool runs out. |
+| Filament Track Switch | Filament Track Switch | Check by surface | Preserve the feature name and inflect it as needed in Finnish. |

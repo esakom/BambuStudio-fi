@@ -644,5 +644,91 @@
       "Swedish/Finnish-sentence-structure"
     ],
     "rationale": "Reviewed English/Swedish/Finnish text: Finnish preserves the instruction or explanation. Different question/exclamation punctuation reflects natural Finnish sentence structure, not different technical meaning."
+  },
+  "6e8c822f38772502": {
+    "translation_sha256": "4ca37e1122f6a1d965989e3b4649509a09ad5c3447039dc05024ef67d296a728",
+    "accepted_reasons": [
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "The Finnish conditional preserves the requirement that both parts have the option enabled."
+  },
+  "9278420988b1995a": {
+    "translation_sha256": "84ed9ec387108820064eee8dafef3be56b543f5886ad706b4649d44042318d97",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Filament material identifier."
+  },
+  "908080cde147b4f5": {
+    "translation_sha256": "0b3093f2352d10d3ff67b9f730dc0d122a33042ca92cc1c4b988ca7b5a08dace",
+    "accepted_reasons": [
+      "glossary: ironing",
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "The imperative silitä describes what enabling the switch does and uses the same term as the silitys labels."
+  },
+  "f1f17941af520e5c": {
+    "translation_sha256": "8056f8064901cf06ece49ae8466c60ccc6ab2623fc1d8b7079f512e956ce601f",
+    "accepted_reasons": [
+      "glossary: ironing",
+      "semantic-direction/action: enable"
+    ],
+    "rationale": "The imperative silitä describes the enabled behavior of the path ironing switch."
+  },
+  "c74134bc797a48ae": {
+    "translation_sha256": "9c09e7cd1d6345e65e275af86717c60ef0cbd2091dafb386820575ffb819c1ef",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Bambu Lab tool name used by the 2.9.2 device UI."
+  },
+  "93e4c47ea2a9f809": {
+    "translation_sha256": "2493600bab15fdf9000ec5f5984eed3395f17a41675db15b88f51680930565e7",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Device tool name and established Finnish technical term."
+  },
+  "4a45f63b4c4b8b1e": {
+    "translation_sha256": "d49f6373971a9997d4ecabffeca877fae9be0a185b7fc6e2ec9b31b6b2142cf1",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Product branding template."
+  },
+  "8012915ce889657d": {
+    "translation_sha256": "1dbf3668a5b24cb4ece447b4d081432d054327a14252333cc2e40958830b2d4d",
+    "accepted_reasons": [
+      "glossary: layer height"
+    ],
+    "rationale": "The compound peruskorkeus preserves the base value of the initial or regular layer height."
+  },
+  "7d2548dfc28cd376": {
+    "translation_sha256": "2ea99e3ac630c8682ea3461eb9390405c93e5bb19f88a26308e5711bb9076014",
+    "accepted_reasons": [
+      "glossary: layer height"
+    ],
+    "rationale": "The compound peruskorkeus preserves the base value of the initial or regular layer height."
+  },
+  "b079576b2ac4b7b9": {
+    "translation_sha256": "1579fac8fc237542dcaa54a3445f743a9dcc17beb616be86a3ce758034cc72dc",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Bambu Lab product name."
+  },
+  "ca70de9ca8f12e4b": {
+    "translation_sha256": "1e66369e335db8549b96cb566bdcfb4df846d034f8b8cd7be82ffac4f71cd240",
+    "accepted_reasons": [
+      "identical-to-English (review brands/loanwords/units)"
+    ],
+    "rationale": "Filament material identifier."
+  },
+  "e993e5ed6d508a3e": {
+    "translation_sha256": "ff2e10f6a91dd069716320c13fbc7d6264038833a230a93241814a16398ba47d",
+    "accepted_reasons": [
+      "Swedish/Finnish-sentence-structure"
+    ],
+    "rationale": "The Finnish sentence preserves the reason and suggested remediation using an imperative with kokeile."
   }
 }

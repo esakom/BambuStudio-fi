@@ -61,18 +61,29 @@ jobs:
         if: inputs.os == 'windows-latest'
         shell: pwsh
         run: |
-          $patch = @'
-          diff --git a/libs/locale/CMakeLists.txt b/libs/locale/CMakeLists.txt
-          --- a/libs/locale/CMakeLists.txt
-          +++ b/libs/locale/CMakeLists.txt
-          @@ -230,3 +230,3 @@
-           source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src/boost/locale" PREFIX "sources" FILES ${sources_src})
-          -source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include/boost/locale" PREFIX "headers" FILES ${sources_inc})
-          +source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include/boost" PREFIX "headers" FILES ${sources_inc})
-           source_group("headers" FILES "include/boost/locale.hpp")
+          # git apply silently skips relative patches inside the unpacked Boost tree.
+          # Add a CMake patch command that writes and verifies the downloaded file.
+          $directory = 'deps/Boost'
+          $script = @'
+          set(locale "libs/locale/CMakeLists.txt")
+          file(READ "${locale}" contents)
+          set(original [=[source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include/boost/locale" PREFIX "headers"]=])
+          set(replacement [=[source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include/boost" PREFIX "headers"]=])
+          string(REPLACE "${original}" "${replacement}" patched "${contents}")
+          if(patched STREQUAL contents)
+              message(FATAL_ERROR "Expected Boost.Locale source group was not found")
+          endif()
+          file(WRITE "${locale}" "${patched}")
+          message(STATUS "Fixed the Boost.Locale header group")
           '@
-          $original = 'deps/Boost/0001-FIX-OBS-cannot-start-streaming-on-MAC.patch'
-          [IO.File]::AppendAllText((Resolve-Path $original).Path, "`n" + $patch.Replace("`r`n", "`n") + "`n")
+          $recipe = Join-Path $directory 'Boost.cmake'
+          $source = Get-Content -LiteralPath $recipe -Raw
+          $original = '${CMAKE_CURRENT_LIST_DIR}/0001-FIX-OBS-cannot-start-streaming-on-MAC.patch'
+          if (!$source.Contains($original)) { throw 'Expected Boost patch command was not found' }
+          $nextCommand = '    COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_LIST_DIR}/finnish-review-fix-locale.cmake"'
+          $source = $source.Replace($original, $original + "`n" + $nextCommand)
+          Set-Content -LiteralPath (Join-Path $directory 'finnish-review-fix-locale.cmake') -Value $script -Encoding utf8
+          Set-Content -LiteralPath $recipe -Value $source -Encoding utf8
 
       # Build Dependencies
       - name: Build on Windows

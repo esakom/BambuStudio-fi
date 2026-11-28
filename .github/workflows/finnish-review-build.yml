@@ -18,13 +18,13 @@ permissions:
   actions: read
 
 concurrency:
-  group: finnish-test-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[linux only]') && 'linux' || 'full' }}
+  group: finnish-test-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[linux only]') && 'linux' || contains(github.event.head_commit.message, '[windows only]') && 'windows' || 'full' }}
   # Let the initial dependency build populate caches while translation proceeds.
   cancel-in-progress: false
 
 jobs:
   seed-dependencies:
-    if: github.event_name != 'workflow_dispatch' || inputs.build-linux
+    if: ${{ !contains(github.event.head_commit.message, '[windows only]') && (github.event_name != 'workflow_dispatch' || inputs.build-linux) }}
     uses: ./.github/workflows/finnish-review-dependencies.yml
 
   validate:
@@ -80,7 +80,7 @@ jobs:
 
   linux:
     needs: [validate, seed-dependencies]
-    if: ${{ !cancelled() && needs.validate.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.build-linux) }}
+    if: ${{ !cancelled() && needs.validate.result == 'success' && !contains(github.event.head_commit.message, '[windows only]') && (github.event_name != 'workflow_dispatch' || inputs.build-linux) }}
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: ubuntu-24.04
